@@ -47,9 +47,16 @@ export const SITE_CONFIG = {
   // Altere `verified: true` somente após validação oficial antes de publicar.
   pendingValidation: {
     hours: {
-      verified: false,
-      confirmedValue: '',
+      verified: true,
+      confirmedValue: 'Segunda a quinta, 10h30 às 17h',
       publicFallback: 'Atendimento com hora marcada',
+      schedule: [
+        {
+          days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          opens: '10:30',
+          closes: '17:00',
+        },
+      ] as { days: string[]; opens: string; closes: string }[],
     },
     crbm: {
       verified: true,
@@ -66,7 +73,7 @@ export const SITE_CONFIG = {
       ] as { label: string; value: string }[],
     },
     googleReviews: {
-      verified: false,
+      verified: true,
       candidateRating: '4,9',
       candidateCount: 42,
       officialProfileUrl: OFFICIAL_GOOGLE_MAPS_URL,

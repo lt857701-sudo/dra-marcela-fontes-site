@@ -45,6 +45,12 @@ function businessNode(): SchemaNode {
     },
     hasMap: SITE_CONFIG.address.googleMapsUrl,
     sameAs: [SITE_CONFIG.instagramUrl, SITE_CONFIG.address.googleMapsUrl],
+    openingHoursSpecification: SITE_CONFIG.pendingValidation.hours.schedule.map((slot) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: slot.days,
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
     employee: { '@id': PERSON_ID },
     areaServed: {
       '@type': 'City',

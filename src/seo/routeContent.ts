@@ -47,7 +47,9 @@ export interface CrawlContent {
 
 const ADDRESS_LINE = `${SITE_CONFIG.address.streetFull} — ${SITE_CONFIG.address.neighborhood}, ${SITE_CONFIG.address.city}/${SITE_CONFIG.address.state} — CEP ${SITE_CONFIG.address.cep}`;
 
-const CONTACT_LINE = `WhatsApp ${SITE_CONFIG.whatsappDisplay}. Atendimento com hora marcada.`;
+const HOURS_LINE = 'Atendimento de segunda a quinta, das 10h30 às 17h.';
+
+const CONTACT_LINE = `WhatsApp ${SITE_CONFIG.whatsappDisplay}. ${HOURS_LINE}`;
 
 const BUSINESS_PARAGRAPH = `${SITE_CONFIG.brandName} | ${SITE_CONFIG.brandSubtitle} atende em ${SITE_CONFIG.address.neighborhood}, ${SITE_CONFIG.address.city}/${SITE_CONFIG.address.state}. ${SITE_CONFIG.profession}, registro ${SITE_CONFIG.pendingValidation.crbm.candidateValue}. ${ADDRESS_LINE}. ${CONTACT_LINE}`;
 
@@ -356,7 +358,7 @@ const STATIC_CONTENT: Record<string, CrawlContent> = {
           ADDRESS_LINE,
           `WhatsApp: ${SITE_CONFIG.whatsappDisplay}`,
           `Instagram: ${SITE_CONFIG.instagramHandle}`,
-          'Horários: atendimento com hora marcada. Consulte a disponibilidade pelo WhatsApp.',
+          `Horários: ${HOURS_LINE}`,
         ],
         items: [
           { label: 'Abrir a localização no Google Maps', href: SITE_CONFIG.address.googleMapsUrl },
@@ -381,7 +383,7 @@ const STATIC_CONTENT: Record<string, CrawlContent> = {
       },
       {
         question: 'Qual o horário de atendimento?',
-        answer: 'O atendimento é com hora marcada. Consulte a disponibilidade pelo WhatsApp.',
+        answer: HOURS_LINE,
       },
     ],
   },
