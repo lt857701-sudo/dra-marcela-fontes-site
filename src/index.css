@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/* Pastas de skills e artefatos do AI Studio não fazem parte da UI do site:
+   mantê-las fora do scanner evita CSS inflado e reloads desnecessários. */
+@source not "../.agents";
+@source not "../.aistudio";
+@source not "../.archive";
+@source not "../public/assets";
+
+@theme {
+  --font-serif: "Boska", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-espresso: #42261B;
+  --color-chocolate: #5C341F;
+  --color-terracota: #C47849;
+  --color-nude: #D6A27E;
+  --color-champagne: #F3E1CE;
+  --color-offwhite: #FAF4EC;
+}
+
+:root {
+  --color-page: #F3E1CE;
+  --color-surface: #F3E1CE;
+  --color-surface-raised: #FAF4EC;
+  --color-dark: #42261B;
+  --color-dark-secondary: #5C341F;
+  --color-accent: #C47849;
+  --color-accent-soft: #D6A27E;
+  --color-text-primary: #42261B;
+  --color-text-secondary: #5C341F;
+  --color-text-inverse: #FAF4EC;
+  --color-border: rgba(214, 162, 126, 0.45);
+  --color-border-strong: rgba(214, 162, 126, 0.72);
+  --color-border-inverse: rgba(214, 162, 126, 0.35);
+  --color-focus: #42261B;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #EAD0B6;
+    color: #42261B;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .editorial-container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .editorial-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+.section-py {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .section-py {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-py {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+/* Seções que continuam o assunto da anterior respiram menos,
+   para o ritmo vertical variar em vez de repetir o mesmo passo. */
+.section-py-tight {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .section-py-tight {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-py-tight {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+.section-py-loose {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 1024px) {
+  .section-py-loose {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+}
+
+/* Rótulo de seção: caixa baixa, sem tracking. O numeral serifado
+   (quando existe) é o detalhe de assinatura do site. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+.eyebrow-numeral {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.h1-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 1024px) {
+  .h1-editorial {
+    font-size: 58px;
+    line-height: 1.02;
+  }
+}
+
+.h2-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 1024px) {
+  .h2-editorial {
+    font-size: 42px;
+    line-height: 1.08;
+  }
+}
+
+.h3-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .h3-editorial {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+}
+
+.item-title-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .item-title-editorial {
+    font-size: 24px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superfícies sólidas em dois passos da mesma família: champagne (#F3E1CE)
+   para o conteúdo e areia (#EAD0B6) para as faixas de contraste.
+   A única imagem de fundo é a textura real de tecido da hero. */
+.surface-hero-editorial {
+  background-color: #F3E1CE;
+}
+
+.surface-home-hero {
+  background-color: #F3E1CE;
+  background-image:
+    linear-gradient(rgba(243, 225, 206, 0.32), rgba(243, 225, 206, 0.32)),
+    linear-gradient(
+      to bottom,
+      rgba(243, 225, 206, 0) 60%,
+      rgba(243, 225, 206, 0.7) 88%,
+      #F3E1CE 100%
+    ),
+    url('/images/brand/hero-ambient.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.surface-offwhite-ambient {
+  background-color: #F3E1CE;
+}
+
+.surface-champagne-ambient {
+  background-color: #F3E1CE;
+}
+
+.surface-cream-deep-ambient {
+  background-color: #EAD0B6;
+}
+
+.card-editorial-surface {
+  background-color: #FAF4EC;
+  border: 1px solid rgba(214, 162, 126, 0.6);
+  box-shadow: 0 18px 38px -24px rgba(66, 38, 27, 0.14);
+}
+
+.card-editorial-surface:hover {
+  border-color: rgba(196, 120, 73, 0.85);
+  box-shadow: 0 24px 48px -22px rgba(66, 38, 27, 0.2);
+}
+
+/* Flow CTA: a superfície muda no hover; o círculo entra por baixo do texto.
+   Tudo é fail-safe: sem JS ou com movimento reduzido, o botão continua
+   sólido e legível (círculo e seta esquerda nascem invisíveis por classe). */
+.flow-button {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 120ms ease;
+}
+
+/* 3D Coverflow Showcase (Seção Resultados) */
+.editorial-coverflow {
+  width: 100%;
+  padding-top: 12px !important;
+  padding-bottom: 54px !important;
+  overflow: visible !important;
+}
+
+.editorial-coverflow .swiper-slide {
+  width: 280px;
+  height: 390px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+  transition: box-shadow 250ms var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .editorial-coverflow .swiper-slide {
+    width: 310px;
+    height: 420px;
+  }
+}
+
+.editorial-coverflow .swiper-slide-active {
+  box-shadow: 0 28px 56px -22px rgba(66, 38, 27, 0.28);
+}
+
+.editorial-coverflow .swiper-slide-shadow-left,
+.editorial-coverflow .swiper-slide-shadow-right {
+  pointer-events: none;
+  border-radius: 16px;
+  background-image: linear-gradient(
+    to left,
+    rgba(66, 38, 27, 0.32),
+    rgba(66, 38, 27, 0)
+  );
+}
+
+.editorial-coverflow .swiper-slide-shadow-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(66, 38, 27, 0.32),
+    rgba(66, 38, 27, 0)
+  );
+}
+
+.editorial-coverflow .swiper-pagination {
+  bottom: 8px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.editorial-coverflow .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background-color: #D6A27E !important;
+  opacity: 0.7;
+  transition: width 220ms var(--ease-editorial), background-color 220ms ease, opacity 220ms ease;
+}
+
+.editorial-coverflow .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 9999px;
+  background-color: #42261B !important;
+  opacity: 1;
+}
+
+/* Reveals: estado inicial aplicado antes do primeiro paint pelo CSS.
+   O GSAP anima para o estado final, evitando flash de conteúdo visível. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-scroll-reveal],
+  .js [data-proc-card] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .js [data-scroll-reveal] {
+    transform: translateY(18px);
+  }
+
+  .js [data-proc-card] {
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

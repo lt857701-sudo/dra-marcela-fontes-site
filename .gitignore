@@ -1,0 +1,18 @@
+node_modules/
+build/
+dist/
+coverage/
+.vercel/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+.vercel
+.env*
+
+# Skills, artefatos de agente e arquivos locais não vão para o repositório
+.agents/
+.aistudio/
+.archive/
+skills-lock.json

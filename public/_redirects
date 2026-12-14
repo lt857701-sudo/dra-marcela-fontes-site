@@ -1,0 +1,5 @@
+# Regras de assets para Netlify e Cloudflare Pages.
+# Rotas válidas são servidas pelos index.html gerados no build; caminhos
+# desconhecidos caem no 404.html com status 404 real.
+/assets/*   /assets/:splat   200
+/images/*   /images/:splat   200

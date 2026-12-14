@@ -1,0 +1,16 @@
+{
+  "brand": "Dra. Marcela Fontes | Estética Avançada",
+  "direction": "Luxury Beauty Editorial",
+  "colors": {
+    "espresso": "#42261B",
+    "chocolate": "#5C341F",
+    "terracota": "#C47849",
+    "nude": "#D6A27E",
+    "champagne": "#F3E1CE",
+    "offwhite": "#FAF4EC"
+  },
+  "typography": {
+    "serif": "Boska",
+    "sans": "DM Sans"
+  }
+}

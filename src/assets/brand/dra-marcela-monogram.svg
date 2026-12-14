@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monograma Dra. Marcela Fontes">
+  <rect width="120" height="120" rx="24" fill="#FAF4EC" />
+  <rect x="8" y="8" width="104" height="104" rx="18" fill="none" stroke="#D6A27E" stroke-width="1.25" />
+  <text x="60" y="69" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="500" letter-spacing="-1.5" fill="#42261B">MF</text>
+  <line x1="42" y1="81" x2="78" y2="81" stroke="#C47849" stroke-width="1.5" />
+</svg>

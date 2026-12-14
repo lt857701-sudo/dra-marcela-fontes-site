@@ -1,0 +1,10 @@
+.agents/
+.archive/
+.aistudio/
+dist/
+node_modules/
+coverage/
+.vercel/
+.env*
+*.log
+*.md

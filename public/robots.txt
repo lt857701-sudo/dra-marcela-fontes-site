@@ -1,0 +1,71 @@
+# Robots.txt — Dra. Marcela Fontes | Estética Avançada
+# https://marcelafontes.com.br
+
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /404.html
+
+# Busca generativa e crawlers de IA — acesso liberado ao conteúdo público.
+User-agent: GPTBot
+Allow: /
+Disallow: /404
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /404
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /404
+
+User-agent: Claude-User
+Allow: /
+Disallow: /404
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /404
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /404
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /404
+
+User-agent: CCBot
+Allow: /
+Disallow: /404
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /404
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /404
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /404
+
+Sitemap: https://marcelafontes.com.br/sitemap.xml
