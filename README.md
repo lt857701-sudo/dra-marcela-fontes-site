@@ -13,10 +13,9 @@ Site institucional desenvolvido com React, TypeScript, Tailwind CSS e React Rout
 ├── vercel.json                      # Configuração de cache, trailing slash e 404 real (Vercel)
 ├── index.html                       # Entrada HTML com meta tags SEO, OpenGraph e fontes
 ├── package.json
+├── deploy/                          # Arquivos para hospedagens alternativas (Apache/Netlify), fora do build da Vercel
 ├── public/
 │   ├── 404.html                     # Página 404 estática personalizada (status 404 real)
-│   ├── _redirects                   # Regras de assets para Netlify / Cloudflare Pages
-│   ├── .htaccess                    # ErrorDocument 404 e cache (Apache/Hostinger)
 │   ├── favicon.svg                  # Ícone vetorial da marca
 │   ├── manifest.webmanifest         # Manifesto PWA básico
 │   ├── robots.txt                   # Diretivas de rastreamento para buscadores
@@ -61,7 +60,7 @@ A aplicação estará disponível em `http://localhost:3000`.
 npm run build
 ```
 
-Os arquivos otimizados para hospedagem estática são gerados na pasta `/dist`, incluindo `robots.txt`, `sitemap.xml`, `404.html`, `.htaccess`, `_redirects` e todas as pastas de `/public/images/`. O build também cria um `index.html` próprio para cada rota pública, para que o host responda 200 nas rotas válidas e 404 real nos caminhos desconhecidos.
+Os arquivos otimizados para hospedagem estática são gerados na pasta `/dist`, incluindo `robots.txt`, `sitemap.xml`, `404.html` e todas as pastas de `/public/images/`. O build também cria um `index.html` próprio para cada rota pública, para que o host responda 200 nas rotas válidas e 404 real nos caminhos desconhecidos.
 
 Para testar o build localmente:
 
@@ -83,6 +82,6 @@ npm run preview
 ## 5. Publicação (Deploy)
 
 - **Vercel:** pronta via `vercel.json` na raiz.
-- **Netlify / Cloudflare Pages:** pronta via `public/_redirects`.
-- **Hostinger / cPanel / Apache:** basta enviar o conteúdo gerado em `dist/` para `public_html/`; o arquivo `.htaccess` configura o `404.html` real e o cache.
+- **Netlify / Cloudflare Pages:** usar `deploy/netlify/_redirects` junto com o conteúdo de `dist/` (a Vercel não publica esse arquivo).
+- **Hostinger / cPanel / Apache:** enviar o conteúdo de `dist/` para `public_html/` e copiar `deploy/apache/.htaccess` para o mesmo diretório (a Vercel não publica esse arquivo).
 - Domínio canônico configurado: `https://marcelafontes.com.br` (`SITE_CONFIG.siteUrl`, canonical, OG, `public/sitemap.xml` e `public/robots.txt`). Falta apenas apontar o DNS e adicionar o domínio na Vercel.

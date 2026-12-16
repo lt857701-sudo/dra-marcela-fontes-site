@@ -1,7 +1,11 @@
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PROCEDURES } from '../data/procedures';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { useWhatsAppContactForm } from '../hooks/useWhatsAppContactForm';
+import {
+  CONTACT_MESSAGE_MAX_LENGTH,
+  CONTACT_NAME_MAX_LENGTH,
+  useWhatsAppContactForm,
+} from '../hooks/useWhatsAppContactForm';
 import { FlowButton } from './ui/flow-button';
 
 export function ContactForm() {
@@ -35,6 +39,7 @@ export function ContactForm() {
             name="name"
             type="text"
             autoComplete="name"
+            maxLength={CONTACT_NAME_MAX_LENGTH}
             value={name}
             onChange={(e) => updateName(e.target.value)}
             placeholder="Seu nome completo"
@@ -134,6 +139,7 @@ export function ContactForm() {
             id="contact-message"
             name="message"
             rows={4}
+            maxLength={CONTACT_MESSAGE_MAX_LENGTH}
             value={message}
             onChange={(e) => updateMessage(e.target.value)}
             placeholder="Conte o que você gostaria de avaliar ou sua dúvida principal."

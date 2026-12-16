@@ -2,9 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script src="/js-flag.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Estética Avançada em Santa Cruz da Serra | Marcela Fontes</title>
     <meta
@@ -49,130 +47,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      html,
-      body {
-        margin: 0;
-        background-color: #f3e1ce;
-      }
-
-      #site-preloader {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        background-color: #f3e1ce;
-        color: #42261b;
-        transition: opacity 420ms ease, visibility 420ms ease;
-      }
-
-      #site-preloader.site-preloader--hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      .site-preloader__inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-
-      .site-preloader__name {
-        font-family: 'Boska', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-        font-size: 30px;
-        font-weight: 500;
-        line-height: 1.05;
-        letter-spacing: -0.01em;
-        white-space: nowrap;
-      }
-
-      .site-preloader__subtitle {
-        margin-top: 8px;
-        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 9px;
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: #5c341f;
-      }
-
-      .site-preloader__rule {
-        width: 38px;
-        height: 1px;
-        margin: 16px auto 0;
-        background-color: #c47849;
-      }
-
-      .site-preloader__track {
-        width: 180px;
-        height: 2px;
-        margin-top: 20px;
-        overflow: hidden;
-        border-radius: 999px;
-        background-color: rgba(214, 162, 126, 0.35);
-      }
-
-      .site-preloader__bar {
-        display: block;
-        width: 45%;
-        height: 100%;
-        border-radius: inherit;
-        background-color: #c47849;
-        animation: site-preloader-slide 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-      }
-
-      .site-preloader__sr {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @keyframes site-preloader-slide {
-        0% {
-          transform: translateX(-120%);
-        }
-        50% {
-          transform: translateX(80%);
-        }
-        100% {
-          transform: translateX(240%);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #site-preloader {
-          transition-duration: 0.01ms;
-        }
-
-        .site-preloader__bar {
-          width: 100%;
-          opacity: 0.55;
-          animation: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/preloader.css" />
   </head>
   <body>
     <div
@@ -193,63 +69,11 @@
     </div>
 
     <noscript>
-      <style>
-        #site-preloader {
-          display: none;
-        }
-      </style>
+      <link rel="stylesheet" href="/preloader-nojs.css" />
     </noscript>
 
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      (function () {
-        var preloader = document.getElementById('site-preloader');
-        if (!preloader) return;
-
-        var startedAt = window.performance && performance.now ? performance.now() : Date.now();
-        var minimumVisible = 700;
-        var finished = false;
-
-        function finish() {
-          if (finished) return;
-          finished = true;
-
-          var now = window.performance && performance.now ? performance.now() : Date.now();
-          var wait = Math.max(0, minimumVisible - (now - startedAt));
-
-          window.setTimeout(function () {
-            document.documentElement.dataset.preloader = 'done';
-            preloader.classList.add('site-preloader--hidden');
-            preloader.setAttribute('aria-hidden', 'true');
-            window.dispatchEvent(new Event('dmf:preloader-finished'));
-
-            window.setTimeout(function () {
-              if (preloader.parentNode) {
-                preloader.parentNode.removeChild(preloader);
-              }
-            }, 520);
-          }, wait);
-        }
-
-        var root = document.getElementById('root');
-        if (root) {
-          if (root.childElementCount > 0) {
-            finish();
-          } else if (window.MutationObserver) {
-            var observer = new MutationObserver(function () {
-              if (root.childElementCount > 0) {
-                observer.disconnect();
-                finish();
-              }
-            });
-            observer.observe(root, { childList: true });
-          }
-        }
-
-        window.addEventListener('load', finish, { once: true });
-        window.setTimeout(finish, 4000);
-      })();
-    </script>
+    <script src="/preloader.js"></script>
   </body>
 </html>

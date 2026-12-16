@@ -1,6 +1,9 @@
 import { type FormEvent, useRef, useState } from 'react';
 import { buildWhatsAppUrl } from '../data/siteConfig';
 
+export const CONTACT_NAME_MAX_LENGTH = 80;
+export const CONTACT_MESSAGE_MAX_LENGTH = 1000;
+
 export interface ContactFormErrors {
   name?: string;
   phone?: string;
@@ -55,6 +58,8 @@ export function useWhatsAppContactForm() {
     const nextErrors: ContactFormErrors = {};
     if (name.trim().length < 2) {
       nextErrors.name = 'Informe seu nome para iniciarmos o atendimento.';
+    } else if (name.trim().length > CONTACT_NAME_MAX_LENGTH) {
+      nextErrors.name = `Informe no máximo ${CONTACT_NAME_MAX_LENGTH} caracteres no nome.`;
     }
     const phoneDigits = phone.replace(/\D/g, '');
     if (phoneDigits.length < 10) {
@@ -65,6 +70,8 @@ export function useWhatsAppContactForm() {
     }
     if (message.trim().length < 5) {
       nextErrors.message = 'Conte brevemente o que deseja avaliar.';
+    } else if (message.trim().length > CONTACT_MESSAGE_MAX_LENGTH) {
+      nextErrors.message = `Escreva uma mensagem com até ${CONTACT_MESSAGE_MAX_LENGTH} caracteres.`;
     }
     return nextErrors;
   };

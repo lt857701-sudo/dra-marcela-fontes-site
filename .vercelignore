@@ -1,6 +1,7 @@
 .agents/
 .archive/
 .aistudio/
+deploy/
 dist/
 node_modules/
 coverage/
