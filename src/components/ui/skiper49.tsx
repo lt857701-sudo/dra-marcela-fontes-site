@@ -155,54 +155,50 @@ function CoverflowSlideCard({
   const isChampagne = slide.tone === 'champagne';
 
   if (imageSrc) {
+    const hasCaption = Boolean(slide.eyebrow || slide.title || slide.href);
     return (
-      <div className="relative w-full h-full bg-[#42261B] rounded-[16px] overflow-hidden border border-[#D6A27E]/45 select-none cursor-pointer">
-        {deferred ? (
-          <div className="h-full w-full bg-[#42261B]" aria-hidden="true" />
-        ) : (
-          <img
-            src={imageSrc}
-            alt={slide.alt || slot?.alt || 'Procedimento Dra. Marcela Fontes'}
-            referrerPolicy="no-referrer"
-            decoding="async"
-            style={{ objectPosition: slide.objectPosition || slot?.objectPosition || '50% 22%' }}
-            onError={(event) => {
-              const img = event.currentTarget;
-              if (optimizedSrc && fallbackSrc && img.getAttribute('src') !== fallbackSrc) {
-                img.src = fallbackSrc;
-                return;
-              }
-              markError();
-            }}
-            className="w-full h-full object-cover"
+      <div className="flex w-full h-full flex-col bg-[#FAF4EC] rounded-[16px] overflow-hidden border border-[#D6A27E]/45 select-none cursor-pointer">
+        <div className={cn('relative min-h-0 bg-[#42261B]', hasCaption ? 'flex-1' : 'h-full')}>
+          {deferred ? (
+            <div className="h-full w-full bg-[#42261B]" aria-hidden="true" />
+          ) : (
+            <img
+              src={imageSrc}
+              alt={slide.alt || slot?.alt || 'Procedimento Dra. Marcela Fontes'}
+              referrerPolicy="no-referrer"
+              decoding="async"
+              style={{ objectPosition: slide.objectPosition || slot?.objectPosition || '50% 22%' }}
+              onError={(event) => {
+                const img = event.currentTarget;
+                if (optimizedSrc && fallbackSrc && img.getAttribute('src') !== fallbackSrc) {
+                  img.src = fallbackSrc;
+                  return;
+                }
+                markError();
+              }}
+              className="w-full h-full object-cover"
+            />
+          )}
+          <span
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#D6A27E]/25"
+            aria-hidden="true"
           />
-        )}
-        <span
-          className="pointer-events-none absolute inset-0 rounded-[16px] ring-1 ring-inset ring-[#D6A27E]/25"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[64%]"
-          style={{
-            background:
-              'linear-gradient(to top, #42261B 0%, #42261B 34%, rgba(66,38,27,0.88) 50%, rgba(66,38,27,0) 100%)',
-          }}
-        />
+        </div>
 
-        {(slide.eyebrow || slide.title) && (
-          <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-[#FAF4EC]">
+        {hasCaption && (
+          <div className="relative shrink-0 bg-[#FAF4EC] border-t border-[#D6A27E]/45 px-5 py-4 text-[#42261B]">
             {slide.eyebrow && (
-              <p className="eyebrow text-[#D6A27E]">{slide.eyebrow}</p>
+              <p className="eyebrow text-[#5C341F]">{slide.eyebrow}</p>
             )}
             {slide.title && (
-              <Heading className="mt-1.5 font-serif font-medium text-[22px] md:text-[24px] leading-[1.15] text-[#FAF4EC]">
+              <Heading className="mt-1 font-serif font-medium text-[19px] md:text-[20px] leading-[1.15] text-[#42261B]">
                 {slide.title}
               </Heading>
             )}
             {slide.href && (
               <Link
                 to={slide.href}
-                className="mt-3 inline-flex items-center gap-1.5 py-1 font-sans font-medium text-[12px] text-[#F3E1CE] hover:text-[#FAF4EC] underline-offset-4 hover:underline"
+                className="mt-2 inline-flex items-center gap-1.5 py-0.5 font-sans font-medium text-[12px] text-[#5C341F] hover:text-[#42261B] underline-offset-4 hover:underline"
               >
                 <span>Ver protocolo</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#D6A27E]" aria-hidden="true" />
@@ -437,7 +433,7 @@ export function Carousel_003({
             stretch: 0,
             depth: 110,
             modifier: 1,
-            slideShadows: true,
+            slideShadows: false,
           }}
           pagination={showPagination ? { clickable: true } : false}
           className="editorial-coverflow"

@@ -338,21 +338,8 @@
 
 .editorial-coverflow .swiper-slide-shadow-left,
 .editorial-coverflow .swiper-slide-shadow-right {
+  display: none;
   pointer-events: none;
-  border-radius: 16px;
-  background-image: linear-gradient(
-    to left,
-    rgba(66, 38, 27, 0.32),
-    rgba(66, 38, 27, 0)
-  );
-}
-
-.editorial-coverflow .swiper-slide-shadow-right {
-  background-image: linear-gradient(
-    to right,
-    rgba(66, 38, 27, 0.32),
-    rgba(66, 38, 27, 0)
-  );
 }
 
 .editorial-coverflow .swiper-pagination {
