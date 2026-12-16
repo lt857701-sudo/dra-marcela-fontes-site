@@ -29,6 +29,13 @@ function businessNode(): SchemaNode {
     description:
       'Clínica de estética avançada da biomédica esteta Dra. Marcela Fontes em Santa Cruz da Serra, Duque de Caxias/RJ. Procedimentos faciais, corporais e depilação a laser.',
     url: `${SITE_CONFIG.siteUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.siteUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${SITE_CONFIG.siteUrl}/images/brand/og-cover.png`,
     telephone: TELEPHONE,
     address: {
       '@type': 'PostalAddress',
