@@ -14,6 +14,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/index.html" element={<Navigate to="/" replace />} />
       <Route path="/quem-somos" element={<QuemSomosPage />} />
       <Route path="/quem-somos/" element={<QuemSomosPage />} />
 

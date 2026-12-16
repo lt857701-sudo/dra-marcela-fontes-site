@@ -157,7 +157,7 @@ function CoverflowSlideCard({
   if (imageSrc) {
     const hasCaption = Boolean(slide.eyebrow || slide.title || slide.href);
     return (
-      <div className="flex w-full h-full flex-col bg-[#FAF4EC] rounded-[16px] overflow-hidden border border-[#D6A27E]/45 select-none cursor-pointer">
+      <div className="flex w-full h-full flex-col bg-[#F3E1CE] rounded-[16px] overflow-hidden border border-[#D6A27E]/45 select-none cursor-pointer">
         <div className={cn('relative min-h-0 bg-[#42261B]', hasCaption ? 'flex-1' : 'h-full')}>
           {deferred ? (
             <div className="h-full w-full bg-[#42261B]" aria-hidden="true" />
@@ -186,7 +186,7 @@ function CoverflowSlideCard({
         </div>
 
         {hasCaption && (
-          <div className="relative shrink-0 bg-[#FAF4EC] border-t border-[#D6A27E]/45 px-5 py-4 text-[#42261B]">
+          <div className="relative shrink-0 bg-[#F3E1CE] border-t border-[#D6A27E]/45 px-5 py-4 text-[#42261B]">
             {slide.eyebrow && (
               <p className="eyebrow text-[#5C341F]">{slide.eyebrow}</p>
             )}
