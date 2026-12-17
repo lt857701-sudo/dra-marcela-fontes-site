@@ -366,23 +366,8 @@
   opacity: 1;
 }
 
-/* Reveals: estado inicial aplicado antes do primeiro paint pelo CSS.
-   O GSAP anima para o estado final, evitando flash de conteúdo visível. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-scroll-reveal],
-  .js [data-proc-card] {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .js [data-scroll-reveal] {
-    transform: translateY(18px);
-  }
-
-  .js [data-proc-card] {
-    transform: translateY(22px);
-  }
-}
+/* Reveals: o conteúdo permanece sempre visível no HTML/DOM; as animações
+   usam apenas transform via GSAP, sem esconder texto de crawlers ou agentes. */
 
 @media (prefers-reduced-motion: reduce) {
   html {

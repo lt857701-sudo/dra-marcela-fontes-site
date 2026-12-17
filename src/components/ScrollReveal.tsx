@@ -16,18 +16,22 @@ export function ScrollReveal({ children, className = '' }: Readonly<ScrollReveal
 
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.to(target, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.4,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: target,
-            start: 'top 90%',
-            once: true,
-            invalidateOnRefresh: true,
+        gsap.fromTo(
+          target,
+          { y: 18 },
+          {
+            y: 0,
+            duration: 0.4,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: target,
+              start: 'top 90%',
+              once: true,
+              invalidateOnRefresh: true,
+            },
           },
-        });
+        );
       });
 
       return () => mm.revert();

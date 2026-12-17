@@ -117,6 +117,8 @@ export function HomePage() {
               <img
                 data-hero="media"
                 src={MEDIA_REGISTRY.doctorHero.src || '/images/doctor/hero-dra-marcela.webp'}
+                srcSet="/images/doctor/hero-dra-marcela-430.webp 430w, /images/doctor/hero-dra-marcela-640.webp 640w, /images/doctor/hero-dra-marcela.webp 860w"
+                sizes="(max-width: 639px) 320px, (max-width: 1023px) 360px, 430px"
                 alt={MEDIA_REGISTRY.doctorHero.alt}
                 width={860}
                 height={1290}

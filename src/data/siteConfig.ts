@@ -16,6 +16,10 @@ export interface VerifiedReviewItem {
 const OFFICIAL_GOOGLE_MAPS_URL =
   'https://www.google.com/maps/place/Dra.+Marcela+Fontes+%7C+Est%C3%A9tica+Avan%C3%A7ada+E+Depila%C3%A7%C3%A3o+a+Laser+I+Santa+Cruz+da+Serra+-+RJ/@-22.6361852,-43.2698923,17z/data=!3m1!4b1!4m6!3m5!1s0x990caadf89f405:0xc92b7ec03014cd8b!8m2!3d-22.6361902!4d-43.2673174!16s%2Fg%2F11fzdml9yy?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D';
 
+// Data única de atualização editorial/conteúdo (usada em schema e texto visível).
+export const CONTENT_LAST_UPDATED = '2026-12-14';
+export const CONTENT_LAST_UPDATED_LABEL = '14/12/2026';
+
 export const SITE_CONFIG = {
   brandName: 'Dra. Marcela Fontes',
   brandSubtitle: 'Estética Avançada',

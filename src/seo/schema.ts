@@ -1,6 +1,6 @@
 import { PROCEDURES, getProcedurePath } from '../data/procedures.ts';
 import { ROUTE_SEO } from '../data/routeSeo.ts';
-import { SITE_CONFIG } from '../data/siteConfig.ts';
+import { CONTENT_LAST_UPDATED, SITE_CONFIG } from '../data/siteConfig.ts';
 import { getCrawlContent, normalizeRoute } from './routeContent.ts';
 
 /**
@@ -148,7 +148,7 @@ function webPageNode(
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': BUSINESS_ID },
     publisher: { '@id': BUSINESS_ID },
-    ...(type === 'MedicalWebPage' ? { lastReviewed: '2026-12-14' } : {}),
+    ...(type === 'MedicalWebPage' ? { lastReviewed: CONTENT_LAST_UPDATED } : {}),
   };
 }
 
@@ -245,19 +245,10 @@ export function getRouteSchemas(route: string): SchemaNode[] {
 
   const breadcrumb = routeBreadcrumb(route);
   const isProcedure = key.startsWith('procedimentos/');
-  const nodes: SchemaNode[] = [];
 
-  if (key === '/') {
-    nodes.push(businessNode(), personNode(), websiteNode());
-  }
-
-  if (key === 'quem-somos') {
-    nodes.push(businessNode(), personNode());
-  }
-
-  if (key === 'contato') {
-    nodes.push(businessNode());
-  }
+  // Grafo autocontido em todas as rotas indexáveis: as referências por @id
+  // (#business, #dra-marcela-fontes, #website) precisam existir na mesma página.
+  const nodes: SchemaNode[] = [businessNode(), personNode(), websiteNode()];
 
   const page = webPageNode(route, isProcedure ? 'MedicalWebPage' : 'WebPage', breadcrumb);
   if (page) nodes.push(page);

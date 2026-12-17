@@ -45,7 +45,7 @@ export function PageTransition() {
       ref={overlayRef}
       data-page-transition
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[60] bg-[#F3E1CE]"
+      className="pointer-events-none fixed inset-0 z-[60] bg-[#F3E1CE] opacity-0"
     />
   );
 }

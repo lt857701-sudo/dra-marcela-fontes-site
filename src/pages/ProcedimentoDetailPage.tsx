@@ -11,7 +11,11 @@ import {
   getProcedureBySlug,
   type ProcedureData,
 } from '../data/procedures';
-import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
+import {
+  CONTENT_LAST_UPDATED_LABEL,
+  SITE_CONFIG,
+  buildWhatsAppUrl,
+} from '../data/siteConfig';
 import { getRouteSchemas } from '../seo/schema';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -71,6 +75,9 @@ export function ProcedimentoDetailPage({ explicitSlug }: Readonly<ProcedimentoDe
               </p>
               <p className="mt-4 font-sans text-[16px] leading-[1.7] text-[#5C341F] max-w-[56ch]">
                 {procedure.introText}
+              </p>
+              <p className="mt-3 font-sans text-[12px] leading-[1.5] text-[#5C341F]">
+                Última atualização do conteúdo: {CONTENT_LAST_UPDATED_LABEL}
               </p>
             </div>
 
@@ -205,8 +212,8 @@ export function ProcedimentoDetailPage({ explicitSlug }: Readonly<ProcedimentoDe
                   ) : (
                     <div className="mt-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <EditorialMediaFrame mediaKey="resultFeatured" variant="gallery" />
-                        <EditorialMediaFrame mediaKey="resultSecondaryA" variant="gallery" />
+                        <EditorialMediaFrame mediaKey="resultFeatured" variant="gallery" preferCard />
+                        <EditorialMediaFrame mediaKey="resultSecondaryA" variant="gallery" preferCard />
                       </div>
                       <p className="mt-4 font-sans text-[12px] leading-[1.55] text-[#5C341F]">
                         {procedure.resultsCaption}

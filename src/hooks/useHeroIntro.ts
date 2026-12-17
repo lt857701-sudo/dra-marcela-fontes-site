@@ -16,18 +16,18 @@ export function useHeroIntro<T extends HTMLElement = HTMLElement>() {
 
       const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
 
+      // Apenas transform: a hero nunca fica invisível (melhor LCP e leitura por agentes).
       timeline
         .from('[data-hero="media"]', {
-          autoAlpha: 0,
-          scale: 1.06,
-          duration: 1.8,
+          scale: 1.03,
+          duration: 1.1,
           transformOrigin: '50% 60%',
         })
-        .from('[data-hero="title"]', { autoAlpha: 0, y: 44, duration: 1.2 }, 0.1)
-        .from('[data-hero="text"]', { autoAlpha: 0, y: 28, duration: 1.05 }, 0.4)
-        .from('[data-hero="cta"]', { autoAlpha: 0, y: 24, duration: 1 }, 0.7)
-        .from('[data-hero="meta"]', { autoAlpha: 0, y: 16, duration: 0.9 }, 1.0)
-        .from('[data-hero="proof"]', { autoAlpha: 0, y: 14, duration: 0.8 }, 1.2);
+        .from('[data-hero="title"]', { y: 28, duration: 0.8 }, 0.05)
+        .from('[data-hero="text"]', { y: 20, duration: 0.7 }, 0.2)
+        .from('[data-hero="cta"]', { y: 16, duration: 0.65 }, 0.35)
+        .from('[data-hero="meta"]', { y: 12, duration: 0.6 }, 0.5)
+        .from('[data-hero="proof"]', { y: 10, duration: 0.55 }, 0.6);
 
       const start = () => timeline.play();
 

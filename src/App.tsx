@@ -46,14 +46,22 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+export function AppContent() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <PageTransition />
       <SiteLayout>
         <AppRoutes />
       </SiteLayout>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

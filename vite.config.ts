@@ -6,7 +6,6 @@ import {defineConfig} from 'vite';
 import {PROCEDURES} from './src/data/procedures.ts';
 import {ROUTE_SEO, type RouteSeo} from './src/data/routeSeo.ts';
 import {SITE_CONFIG} from './src/data/siteConfig.ts';
-import {buildCrawlHtml, getCrawlContent} from './src/seo/routeContent.ts';
 import {getRouteSchemas} from './src/seo/schema.ts';
 
 const ROOT = import.meta.dirname;
@@ -75,12 +74,6 @@ function applyCrawlLayer(html: string, route: string): string {
       )
       .join('\n');
     output = output.replace('</head>', `${jsonLd}\n  </head>`);
-  }
-
-  const content = getCrawlContent(route);
-  if (content) {
-    const crawlBlock = `    <noscript>\n${buildCrawlHtml(content)}\n    </noscript>\n`;
-    output = output.replace('    <div id="root"></div>', `${crawlBlock}    <div id="root"></div>`);
   }
 
   return output;

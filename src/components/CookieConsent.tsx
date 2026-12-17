@@ -16,9 +16,13 @@ const SECONDARY_BUTTON =
   'inline-flex flex-1 lg:flex-none items-center justify-center min-h-[44px] px-5 rounded-full border border-[#42261B]/35 text-[#42261B] text-[13px] font-semibold hover:border-[#42261B]/70 hover:bg-[#EAD0B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42261B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3E1CE] transition-colors duration-150';
 
 export function CookieConsent() {
-  const [isOpen, setIsOpen] = useState<boolean>(() => readCookieConsent() === null);
+  // Inicia fechado no servidor e no primeiro render do cliente para evitar
+  // divergência de hidratação; o localStorage é conferido após montar.
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   useEffect(() => {
+    setIsOpen(readCookieConsent() === null);
+
     const handleOpenPreferences = () => {
       setIsOpen(true);
     };

@@ -1,7 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROCEDURES, getProcedurePath } from '../data/procedures';
-import { SITE_CONFIG, WHATSAPP_MESSAGES, buildWhatsAppUrl } from '../data/siteConfig';
+import {
+  CONTENT_LAST_UPDATED_LABEL,
+  SITE_CONFIG,
+  WHATSAPP_MESSAGES,
+  buildWhatsAppUrl,
+} from '../data/siteConfig';
 import { BrandMark } from './BrandMark';
 
 export function Footer() {
@@ -107,7 +112,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[12px] text-[#5C341F]">
+        <div className="pt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 text-[12px] text-[#5C341F]">
+          <p>Conteúdo atualizado em {CONTENT_LAST_UPDATED_LABEL}</p>
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName} · {SITE_CONFIG.brandSubtitle}
           </p>

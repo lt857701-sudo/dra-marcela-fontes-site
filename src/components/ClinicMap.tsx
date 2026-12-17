@@ -12,9 +12,13 @@ export interface ClinicMapProps {
 }
 
 export function ClinicMap({ heightClass = 'h-[320px] lg:h-[380px]' }: Readonly<ClinicMapProps>) {
-  const [mapAllowed, setMapAllowed] = useState<boolean>(hasFunctionalConsent);
+  // Inicia desligado no servidor/cliente para hidratação estável; o
+  // localStorage é conferido depois de montar.
+  const [mapAllowed, setMapAllowed] = useState<boolean>(false);
 
   useEffect(() => {
+    setMapAllowed(hasFunctionalConsent());
+
     const handleConsentChange = () => setMapAllowed(hasFunctionalConsent());
 
     window.addEventListener(COOKIE_CONSENT_CHANGED_EVENT, handleConsentChange);

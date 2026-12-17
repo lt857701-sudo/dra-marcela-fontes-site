@@ -52,19 +52,23 @@ export function ProcedureRowList({
         const cards = gsap.utils.toArray<HTMLElement>('[data-proc-card]');
         if (cards.length === 0) return;
 
-        gsap.to(cards, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 88%',
-            once: true,
-            invalidateOnRefresh: true,
+        gsap.fromTo(
+          cards,
+          { y: 22 },
+          {
+            y: 0,
+            duration: 0.4,
+            stagger: 0.08,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top 88%',
+              once: true,
+              invalidateOnRefresh: true,
+            },
           },
-        });
+        );
       });
 
       return () => mm.revert();

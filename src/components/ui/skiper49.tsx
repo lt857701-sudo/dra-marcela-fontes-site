@@ -198,6 +198,7 @@ function CoverflowSlideCard({
             {slide.href && (
               <Link
                 to={slide.href}
+                aria-label={slide.title ? `Ver protocolo: ${slide.title}` : 'Ver protocolo'}
                 className="mt-2 inline-flex items-center gap-1.5 py-0.5 font-sans font-medium text-[12px] text-[#5C341F] hover:text-[#42261B] underline-offset-4 hover:underline"
               >
                 <span>Ver protocolo</span>
