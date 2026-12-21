@@ -30,8 +30,8 @@ export const MEDIA_REGISTRY: Record<string, MediaAssetSlot> = {
   doctorHero: {
     id: 'doctorHero',
     category: 'doctor',
-    expectedPath: '/images/doctor/hero-dra-marcela.webp',
-    src: '/images/doctor/hero-dra-marcela.webp',
+    expectedPath: '/images/doctor/hero-dra-marcela-v2.webp',
+    src: '/images/doctor/hero-dra-marcela-v2.webp',
     alt: 'Dra. Marcela Fontes em blazer preto no retrato institucional de estética avançada',
     aspectClass: 'aspect-[2/3]',
     objectPosition: '50% 0%',

@@ -8,7 +8,7 @@ Todas as fotografias do site devem ser adicionadas dentro de `/public/images/` e
 
 | Chave em `media.ts` | Caminho ativo | Proporção recomendada | Uso no site |
 | :--- | :--- | :--- | :--- |
-| `doctorHero` | `/images/doctor/hero-dra-marcela.webp` | `4:5` (vertical) | **Ativa** — Retrato em blazer preto olhando à esquerda (Hero). |
+| `doctorHero` | `/images/doctor/hero-dra-marcela-v2.webp` | `4:5` (vertical) | **Ativa** — Retrato em blazer preto olhando à esquerda (Hero). |
 | `doctorAboutHome` | `/images/doctor/atendimento-dra-marcela.webp` | `2:3` (vertical) | **Ativa** - Retrato em atendimento avaliando frascos (Home). |
 | `doctorAboutPage` | `/images/doctor/atendimento-dra-marcela.webp` | `4:5` (vertical) | **Ativa** — Retrato avaliando frascos em consultório (Quem Somos). |
 
@@ -41,7 +41,7 @@ Todas as fotografias do site devem ser adicionadas dentro de `/public/images/` e
 
 ## Como ativar uma foto
 
-1. Salve o arquivo otimizado (`.webp`, `.jpg`, `.jpeg` ou `.png`) na pasta correspondente dentro de `/public/images/` usando exatamente o nome listado acima (ex.: `/public/images/doctor/hero-dra-marcela.webp`).
+1. Salve o arquivo otimizado (`.webp`, `.jpg`, `.jpeg` ou `.png`) na pasta correspondente dentro de `/public/images/` usando exatamente o nome listado acima (ex.: `/public/images/doctor/hero-dra-marcela-v2.webp`).
 2. O componente `EditorialMediaFrame` detecta automaticamente a imagem no diretório público — **não é necessário alterar o código**.
 3. Opcionalmente, você pode definir `src` e ajustar `objectPosition` (ex.: `'50% 15%'`) diretamente em `/src/data/media.ts`.
 

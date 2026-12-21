@@ -28,7 +28,7 @@ Em conformidade com as regras do PRD e da Copy, **nenhuma informação provisór
 ## 3. Materiais fotográficos
 
 7. **Fotografias da Dra. Marcela Fontes e procedimentos iniciais (aplicadas)**
-   - As fotografias reais enviadas já estão salvas em `/public/images/doctor/` (`hero-dra-marcela.webp`, `retrato-dra-marcela.webp`, `atendimento-dra-marcela.webp`) e `/public/images/procedures/` (`botox.webp`, `full-face-feminino.webp`) e vinculadas em `/src/data/media.ts`.
+   - As fotografias reais enviadas já estão salvas em `/public/images/doctor/` (`hero-dra-marcela-v2.webp`, `retrato-dra-marcela.webp`, `atendimento-dra-marcela.webp`) e `/public/images/procedures/` (`botox.webp`, `full-face-feminino.webp`) e vinculadas em `/src/data/media.ts`.
    - *Observação:* Confirmar com a Dra. Marcela se a foto com o frasco *Dysport* deve permanecer vinculada diretamente ao procedimento de Botox ou se haverá foto específica de aplicação.
 8. **Demais imagens de procedimentos** (`/public/images/procedures/`)
    - Os 7 procedimentos usam imagens WebP em proporção natural, com texto alternativo descritivo e enquadramento preservado. Confirmar com a Dra. Marcela se são as imagens definitivas ou se haverá foto real de aplicação por procedimento.
